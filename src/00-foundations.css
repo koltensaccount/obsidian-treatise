@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Treatise — Foundations & Palette Tokens
+   ========================================================================== */
+
+.theme-light {
+  --background-primary: #fcfbf8;
+  --background-primary-alt: #f4f2ec;
+  --background-secondary: #f1efe9;
+  --background-secondary-alt: #eae7df;
+  --background-modifier-border: #dcd8ce;
+  --background-modifier-border-hover: #bdb8ab;
+  --background-modifier-border-focus: #5c789c;
+  --background-modifier-hover: #eae7df;
+  --background-modifier-active-hover: #e3dfd5;
+
+  --text-normal: #1f2328;
+  --text-muted: #565d67;
+  --text-faint: #646c77;
+
+  --treatise-link: #2554a3;
+  --treatise-link-hover: #193b78;
+  --treatise-selection: #dce8f8;
+  --treatise-definition: #246b5e;
+  --treatise-definition-bg: color-mix(in srgb, var(--treatise-definition) 7.5%, transparent);
+  --treatise-theorem: #2f5597;
+  --treatise-theorem-bg: color-mix(in srgb, var(--treatise-theorem) 4.5%, transparent);
+  --treatise-remark: #8f5e34;
+  --treatise-proof-rule: color-mix(in srgb, var(--background-modifier-border) 88%, var(--text-muted));
+
+  --accent-h: 217;
+  --accent-s: 58%;
+  --accent-l: 40%;
+  --color-accent-1: hsl(var(--accent-h) var(--accent-s) 34%);
+  --color-accent-2: hsl(var(--accent-h) var(--accent-s) 46%);
+  --text-on-accent: #ffffff;
+}
+
+.theme-dark {
+  /* Elevated reading canvas over recessed sidebar and chrome. */
+  --background-primary: #202226;
+  --background-primary-alt: #272a30;
+  --background-secondary: #181a1e;
+  --background-secondary-alt: #141619;
+  --background-modifier-border: #32363e;
+  --background-modifier-border-hover: #484e59;
+  --background-modifier-border-focus: #86a7d1;
+  --background-modifier-hover: #292d34;
+  --background-modifier-active-hover: #30353e;
+
+  --text-normal: #e7e5e0;
+  --text-muted: #a6aab3;
+  --text-faint: #848994;
+
+  --treatise-link: #82b3f5;
+  --treatise-link-hover: #abcaf7;
+  --treatise-selection: #273b59;
+  --treatise-definition: #6ec4b2;
+  --treatise-definition-bg: color-mix(in srgb, var(--treatise-definition) 9.5%, transparent);
+  --treatise-theorem: #85b0f0;
+  --treatise-theorem-bg: color-mix(in srgb, var(--treatise-theorem) 6%, transparent);
+  --treatise-remark: #dfb283;
+  --treatise-proof-rule: color-mix(in srgb, var(--background-modifier-border) 85%, var(--text-muted));
+
+  --accent-h: 217;
+  --accent-s: 54%;
+  --accent-l: 42%;
+  --color-accent-1: hsl(var(--accent-h) var(--accent-s) 36%);
+  --color-accent-2: hsl(var(--accent-h) var(--accent-s) 48%);
+  --text-on-accent: #ffffff;
+}
+
+/* Match Obsidian app.css (.theme-light / .theme-dark) specificity cleanly. */
+.theme-light,
+.theme-dark {
+  --color-accent: hsl(var(--accent-h) var(--accent-s) var(--accent-l));
+  --interactive-accent: var(--color-accent);
+  --interactive-accent-hover: var(--color-accent-1);
+  --interactive-normal: var(--background-primary-alt);
+  --interactive-hover: var(--background-modifier-hover);
+
+  --link-color: var(--treatise-link);
+  --link-color-hover: var(--treatise-link-hover);
+  --link-external-color: var(--treatise-link);
+  --link-external-color-hover: var(--treatise-link-hover);
+  --link-unresolved-color: var(--treatise-link);
+  --link-unresolved-opacity: 0.62;
+  --text-accent: var(--treatise-link);
+  --text-accent-hover: var(--treatise-link-hover);
+  --text-selection: var(--treatise-selection);
+
+  --divider-color: var(--background-modifier-border);
+  --radius-s: 4px;
+  --radius-m: 6px;
+  --radius-l: 8px;
+}

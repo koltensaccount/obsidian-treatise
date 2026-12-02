@@ -1,0 +1,26 @@
+/* ==========================================================================
+   Treatise — Calm Scholarly Interface Chrome
+   ========================================================================== */
+
+.theme-light,
+.theme-dark {
+  --titlebar-background: var(--background-secondary);
+  --titlebar-background-focused: var(--background-secondary);
+  --ribbon-background: var(--background-secondary-alt);
+  --ribbon-background-collapsed: var(--background-secondary-alt);
+  --tab-background-active: var(--background-primary);
+  --tab-divider-color: color-mix(in srgb, var(--background-modifier-border) 55%, transparent);
+  --tab-outline-color: var(--background-modifier-border);
+  --status-bar-background: var(--background-secondary);
+  --status-bar-border-color: var(--background-modifier-border);
+  --nav-item-background-hover: var(--background-modifier-hover);
+  --nav-item-background-active: var(--background-modifier-active-hover);
+  --nav-item-color-active: var(--text-normal);
+  --nav-item-weight-active: 600;
+}
+
+.workspace :is(button, a, input, select, textarea, [tabindex="0"]):focus-visible,
+.modal :is(button, a, input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--background-modifier-border-focus);
+  outline-offset: 2px;
+}

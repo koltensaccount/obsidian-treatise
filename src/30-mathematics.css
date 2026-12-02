@@ -1,0 +1,291 @@
+/* ==========================================================================
+   Treatise — Mathematical Environments & Callouts (Pure CSS)
+   ========================================================================== */
+
+/* Calm generic callouts with safe fallback left rule and proper flex header. */
+.callout {
+  --callout-padding: 0.7em 1.05em;
+  --callout-title-padding: 0;
+  --callout-content-padding: 0;
+  --callout-content-background: transparent;
+  --callout-blend-mode: normal;
+  background: var(--background-primary-alt);
+  border: 1px solid var(--background-modifier-border);
+  border-inline-start: 2.5px solid rgba(var(--callout-color, var(--color-accent-rgb)), 0.65);
+  border-radius: var(--radius-s);
+  margin: 1.15em 0;
+  padding: var(--callout-padding);
+  box-shadow: none;
+}
+
+.callout > .callout-title {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5em;
+  padding: 0;
+  color: var(--text-normal);
+  font-weight: 600;
+}
+
+.callout.is-collapsible > .callout-title {
+  min-height: 36px;
+}
+
+.callout > .callout-title > .callout-fold {
+  margin-inline-start: auto;
+  color: var(--text-faint);
+}
+
+.callout > .callout-content > :first-child {
+  margin-top: 0.45em;
+}
+
+.callout > .callout-content > :last-child {
+  margin-bottom: 0;
+}
+
+/* Shared mathematical environment family: unified 1.05em left alignment and serif titles. */
+.callout:is(
+  [data-callout="definition"],
+  [data-callout="theorem"],
+  [data-callout="proposition"],
+  [data-callout="lemma"],
+  [data-callout="corollary"],
+  [data-callout="axiom"],
+  [data-callout="conjecture"],
+  [data-callout="formula"]
+) {
+  border: 0;
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  margin: 1.25em 0;
+}
+
+.callout:is(
+  [data-callout="definition"],
+  [data-callout="theorem"],
+  [data-callout="proposition"],
+  [data-callout="lemma"],
+  [data-callout="corollary"],
+  [data-callout="axiom"],
+  [data-callout="conjecture"],
+  [data-callout="formula"]
+) > .callout-title > .callout-icon {
+  display: none;
+}
+
+.callout:is(
+  [data-callout="definition"],
+  [data-callout="theorem"],
+  [data-callout="proposition"],
+  [data-callout="lemma"],
+  [data-callout="corollary"],
+  [data-callout="axiom"],
+  [data-callout="conjecture"],
+  [data-callout="formula"]
+) > .callout-title {
+  font-family: var(--treatise-heading-font);
+  font-size: 1.06em;
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--text-normal);
+}
+
+/* Definitions and Formulas: tinted botanical-teal slab. */
+.callout:is([data-callout="definition"], [data-callout="formula"]) {
+  background: var(--treatise-definition-bg);
+  border-inline-start: 2.5px solid var(--treatise-definition);
+  padding: 0.72em 1.05em;
+}
+
+/* Theorems, Propositions, Lemmas, Corollaries, Axioms: whisper-tinted cobalt plate. */
+.callout:is(
+  [data-callout="theorem"],
+  [data-callout="proposition"],
+  [data-callout="lemma"],
+  [data-callout="corollary"],
+  [data-callout="axiom"],
+  [data-callout="conjecture"]
+) {
+  background: var(--treatise-theorem-bg);
+  border-inline-start: 3px solid var(--treatise-theorem);
+  padding: 0.65em 1.05em;
+}
+
+/* Uppercase tracked environment kicker badge beside the serif title. */
+.callout[data-callout="definition"] > .callout-title::before,
+.callout[data-callout="formula"] > .callout-title::before,
+.callout[data-callout="theorem"] > .callout-title::before,
+.callout[data-callout="proposition"] > .callout-title::before,
+.callout[data-callout="lemma"] > .callout-title::before,
+.callout[data-callout="corollary"] > .callout-title::before,
+.callout[data-callout="axiom"] > .callout-title::before,
+.callout[data-callout="conjecture"] > .callout-title::before {
+  font-family: var(--font-interface-theme);
+  font-size: 0.68em;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 0.14em 0.48em;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.callout[data-callout="definition"] > .callout-title::before {
+  content: "Definition";
+  color: var(--treatise-definition);
+  background: color-mix(in srgb, var(--treatise-definition) 12%, transparent);
+}
+
+.callout[data-callout="formula"] > .callout-title::before {
+  content: "Formula";
+  color: var(--treatise-definition);
+  background: color-mix(in srgb, var(--treatise-definition) 12%, transparent);
+}
+
+.callout[data-callout="theorem"] > .callout-title::before {
+  content: "Theorem";
+  color: var(--treatise-theorem);
+  background: color-mix(in srgb, var(--treatise-theorem) 12%, transparent);
+}
+
+.callout[data-callout="proposition"] > .callout-title::before {
+  content: "Proposition";
+  color: var(--treatise-theorem);
+  background: color-mix(in srgb, var(--treatise-theorem) 12%, transparent);
+}
+
+.callout[data-callout="lemma"] > .callout-title::before {
+  content: "Lemma";
+  color: var(--treatise-theorem);
+  background: color-mix(in srgb, var(--treatise-theorem) 12%, transparent);
+}
+
+.callout[data-callout="corollary"] > .callout-title::before {
+  content: "Corollary";
+  color: var(--treatise-theorem);
+  background: color-mix(in srgb, var(--treatise-theorem) 12%, transparent);
+}
+
+.callout[data-callout="axiom"] > .callout-title::before {
+  content: "Axiom";
+  color: var(--treatise-theorem);
+  background: color-mix(in srgb, var(--treatise-theorem) 12%, transparent);
+}
+
+.callout[data-callout="conjecture"] > .callout-title::before {
+  content: "Conjecture";
+  color: var(--treatise-theorem);
+  background: color-mix(in srgb, var(--treatise-theorem) 12%, transparent);
+}
+
+/* Proof, Answer, and Solution: quiet italic-serif disclosure with flush-right AMS QED. */
+.callout:is([data-callout="proof"], [data-callout="answer"], [data-callout="solution"]) {
+  background: transparent;
+  border: 0;
+  border-inline-start: 1.5px solid var(--treatise-proof-rule);
+  border-radius: 0;
+  padding: 0.2em 0 0.25em 1.05em;
+  margin: 0.85em 0 1.25em;
+}
+
+.callout:is([data-callout="proof"], [data-callout="answer"], [data-callout="solution"]) > .callout-title {
+  font-family: var(--treatise-heading-font);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.02em;
+  color: var(--text-muted);
+}
+
+.callout:is([data-callout="proof"], [data-callout="answer"], [data-callout="solution"]) > .callout-title > .callout-icon {
+  display: none;
+}
+
+.callout:is([data-callout="proof"], [data-callout="answer"], [data-callout="solution"]) > .callout-content {
+  display: flow-root;
+}
+
+.callout[data-callout="proof"]:not(.is-collapsed) > .callout-content > p:last-child::after,
+.callout[data-callout="proof"]:not(.is-collapsed) > .callout-content:has(> :last-child:not(p))::after {
+  content: "□";
+  color: var(--text-muted);
+  font-style: normal;
+}
+
+.callout[data-callout="proof"]:not(.is-collapsed) > .callout-content > p:last-child::after {
+  float: inline-end;
+  margin-inline-start: 0.75em;
+}
+
+.callout[data-callout="proof"]:not(.is-collapsed) > .callout-content:has(> :last-child:not(p))::after {
+  display: block;
+  text-align: end;
+}
+
+/* Inline Editorial Remark: warm subtle inset. */
+.callout[data-callout="remark"] {
+  background: color-mix(in srgb, var(--background-primary-alt) 68%, var(--background-primary));
+  border: 1px solid color-mix(in srgb, var(--background-modifier-border) 82%, transparent);
+  border-inline-start: 2.5px solid var(--treatise-remark);
+  border-radius: var(--radius-s);
+  padding: 0.58em 1.05em;
+  margin: 1.05em 0;
+}
+
+.callout[data-callout="remark"] > .callout-title {
+  display: inline;
+  margin-inline-end: 0.5em;
+  font-family: var(--treatise-heading-font);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--treatise-remark);
+}
+
+.callout[data-callout="remark"] > .callout-title > .callout-title-inner {
+  display: inline;
+}
+
+.callout[data-callout="remark"] > .callout-title > .callout-icon {
+  display: none;
+}
+
+.callout[data-callout="remark"]:not(.is-collapsed) > .callout-content:has(> p:first-child) {
+  display: contents;
+}
+
+.callout[data-callout="remark"]:not(.is-collapsed) > .callout-content > p:first-child {
+  display: inline;
+}
+
+.callout[data-callout="remark"] > .callout-content > :last-child {
+  margin-bottom: 0;
+}
+
+@media (pointer: coarse) {
+  .callout.is-collapsible > .callout-title {
+    min-height: 44px;
+  }
+}
+
+@media print {
+  .theme-light,
+  .theme-dark {
+    --background-primary: #ffffff;
+    --background-primary-alt: #f5f5f5;
+    --text-normal: #181b20;
+    --text-muted: #4b525c;
+    --background-modifier-border: #cfd4da;
+    --treatise-link: #1f4e8c;
+    --treatise-definition: #246b5e;
+    --treatise-theorem: #2f5597;
+    --treatise-remark: #8f5e34;
+  }
+
+  .callout > .callout-title {
+    break-after: avoid;
+  }
+
+  .callout:is([data-callout="definition"], [data-callout="theorem"], [data-callout="remark"]) {
+    break-inside: avoid;
+  }
+}

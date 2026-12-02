@@ -1,0 +1,236 @@
+/* ==========================================================================
+   Treatise — Editorial Typography (Serif Display + Humanist Sans Body)
+   ========================================================================== */
+
+.theme-light,
+.theme-dark {
+  --font-text-theme: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Noto Sans", "Liberation Sans", sans-serif;
+  --font-interface-theme: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-monospace-theme: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  --treatise-heading-font: "Iowan Old Style", "Charter", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+
+  --inline-title-font: var(--treatise-heading-font);
+  --h1-font: var(--treatise-heading-font);
+  --h2-font: var(--treatise-heading-font);
+  --h3-font: var(--treatise-heading-font);
+  --h4-font: var(--font-text-theme);
+  --h5-font: var(--treatise-heading-font);
+  --h6-font: var(--font-text-theme);
+
+  --inline-title-size: 2.15em;
+  --inline-title-weight: 400;
+  --inline-title-line-height: 1.18;
+
+  --h1-size: 1.85em;
+  --h2-size: 1.38em;
+  --h3-size: 1.16em;
+  --h4-size: 1.00em;
+  --h5-size: 0.98em;
+  --h6-size: 0.80em;
+
+  --h1-weight: 400;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 400;
+  --h6-weight: 600;
+
+  --font-text-size: 16.5px;
+  --code-size: 0.86em;
+  --file-line-width: 680px;
+  --line-height-normal: 1.64;
+  --file-margins: 36px;
+
+  --blockquote-border-thickness: 2px;
+  --blockquote-border-color: var(--background-modifier-border-hover);
+  --blockquote-color: var(--text-muted);
+  --blockquote-background-color: transparent;
+}
+
+.markdown-rendered {
+  font-kerning: normal;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.inline-title {
+  font-family: var(--inline-title-font);
+  font-size: var(--inline-title-size);
+  font-weight: var(--inline-title-weight);
+  line-height: var(--inline-title-line-height);
+  letter-spacing: -0.015em;
+  padding-bottom: 0.3em;
+  margin-bottom: 0.9em;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.markdown-rendered h1,
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-1 {
+  font-family: var(--h1-font);
+  font-weight: var(--h1-weight);
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+  padding-bottom: 0.28em;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.markdown-rendered h1 {
+  margin-top: 1.85em;
+  margin-bottom: 0.6em;
+}
+
+.markdown-rendered h2,
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-2 {
+  font-family: var(--h2-font);
+  font-weight: var(--h2-weight);
+  line-height: 1.25;
+  letter-spacing: -0.008em;
+  padding-bottom: 0.22em;
+  border-bottom: 1px solid color-mix(in srgb, var(--background-modifier-border) 62%, transparent);
+}
+
+.markdown-rendered h2 {
+  margin-top: 1.75em;
+  margin-bottom: 0.45em;
+}
+
+.markdown-rendered h3,
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-3 {
+  font-family: var(--h3-font);
+  font-weight: var(--h3-weight);
+  line-height: 1.3;
+}
+
+.markdown-rendered h3 {
+  margin-top: 1.5em;
+  margin-bottom: 0.35em;
+}
+
+.markdown-rendered h4,
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-4 {
+  font-family: var(--h4-font);
+  font-weight: var(--h4-weight);
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+.markdown-rendered h4 {
+  margin-top: 1.3em;
+  margin-bottom: 0.28em;
+}
+
+.markdown-rendered h5,
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-5 {
+  font-family: var(--h5-font);
+  font-weight: var(--h5-weight);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.markdown-rendered h5 {
+  margin-top: 1.15em;
+  margin-bottom: 0.22em;
+}
+
+.markdown-rendered h6,
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-header-6 {
+  font-family: var(--h6-font);
+  font-weight: var(--h6-weight);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.markdown-rendered h6 {
+  margin-top: 1.1em;
+  margin-bottom: 0.2em;
+}
+
+/* Editorial link underlines that clear descenders cleanly. */
+.markdown-rendered a,
+.markdown-source-view.mod-cm6.is-live-preview .cm-hmd-internal-link,
+.markdown-source-view.mod-cm6.is-live-preview .cm-link {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: color-mix(in srgb, var(--treatise-link) 38%, transparent);
+}
+
+/* Blockquotes: apply margin in Reading View only so CM6 multi-line quotes stay continuous. */
+.markdown-rendered blockquote {
+  margin: 1.15em 0;
+  padding: 0.2em 0 0.2em 1.05em;
+  border-inline-start: 2px solid var(--background-modifier-border-hover);
+  color: var(--text-muted);
+}
+
+/* Authentic booktabs scientific tables. */
+:is(.markdown-rendered, .is-live-preview .cm-table-widget) table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  margin: 1.35em auto;
+  width: max-content;
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+  border-top: 1.5px solid var(--text-normal);
+  border-bottom: 1.5px solid var(--text-normal);
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget .table-wrapper {
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  margin-inline: auto;
+}
+
+:is(.markdown-rendered, .is-live-preview .cm-table-widget) :is(th, td) {
+  border: 0;
+  padding: 0.44em 0.85em;
+  color: var(--text-normal);
+}
+
+:is(.markdown-rendered, .is-live-preview .cm-table-widget) thead tr:last-child th {
+  border-bottom: 1px solid var(--text-normal);
+  font-weight: 600;
+  background: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .is-live-preview .cm-table-widget tbody tr:hover td {
+    background: color-mix(in srgb, var(--background-modifier-hover) 55%, transparent);
+  }
+}
+
+/* Inline and display MathJax optical calibration. */
+.markdown-rendered mjx-container:not([display="true"]),
+.is-live-preview mjx-container:not([display="true"]) {
+  font-size: 1.03em;
+}
+
+.markdown-rendered mjx-container[display="true"],
+.is-live-preview .math-block mjx-container[display="true"] {
+  margin: 1.25em 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Mobile and narrow viewport scaling. */
+@media (max-width: 600px) {
+  .theme-light,
+  .theme-dark,
+  body.is-mobile,
+  body.is-phone {
+    --file-margins: 20px;
+    --inline-title-size: 1.72em;
+    --h1-size: 1.48em;
+    --h2-size: 1.24em;
+    --h3-size: 1.1em;
+  }
+
+  .markdown-rendered > table {
+    display: block;
+    overflow-x: auto;
+    width: fit-content;
+    max-width: 100%;
+  }
+}
