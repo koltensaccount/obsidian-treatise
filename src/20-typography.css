@@ -146,13 +146,12 @@
   margin-bottom: 0.2em;
 }
 
-/* Editorial link underlines that clear descenders cleanly. */
+/* Keep link underlines clear of descenders. */
 .markdown-rendered a,
 .markdown-source-view.mod-cm6.is-live-preview .cm-hmd-internal-link,
 .markdown-source-view.mod-cm6.is-live-preview .cm-link {
-  text-decoration-thickness: 1px;
+  --link-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
-  text-decoration-color: color-mix(in srgb, var(--treatise-link) 38%, transparent);
 }
 
 /* Blockquotes: apply margin in Reading View only so CM6 multi-line quotes stay continuous. */
@@ -201,13 +200,13 @@
 }
 
 /* Inline and display MathJax optical calibration. */
-.markdown-rendered mjx-container:not([display="true"]),
-.is-live-preview mjx-container:not([display="true"]) {
+.markdown-rendered [jax]:not([display="true"]),
+.is-live-preview [jax]:not([display="true"]) {
   font-size: 1.03em;
 }
 
-.markdown-rendered mjx-container[display="true"],
-.is-live-preview .math-block mjx-container[display="true"] {
+.markdown-rendered [jax][display="true"],
+.is-live-preview .math-block [jax][display="true"] {
   margin: 1.25em 0;
   max-inline-size: 100%;
   overflow-x: auto;

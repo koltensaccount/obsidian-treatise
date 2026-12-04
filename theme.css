@@ -271,13 +271,12 @@
   margin-bottom: 0.2em;
 }
 
-/* Editorial link underlines that clear descenders cleanly. */
+/* Keep link underlines clear of descenders. */
 .markdown-rendered a,
 .markdown-source-view.mod-cm6.is-live-preview .cm-hmd-internal-link,
 .markdown-source-view.mod-cm6.is-live-preview .cm-link {
-  text-decoration-thickness: 1px;
+  --link-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
-  text-decoration-color: color-mix(in srgb, var(--treatise-link) 38%, transparent);
 }
 
 /* Blockquotes: apply margin in Reading View only so CM6 multi-line quotes stay continuous. */
@@ -326,13 +325,13 @@
 }
 
 /* Inline and display MathJax optical calibration. */
-.markdown-rendered mjx-container:not([display="true"]),
-.is-live-preview mjx-container:not([display="true"]) {
+.markdown-rendered [jax]:not([display="true"]),
+.is-live-preview [jax]:not([display="true"]) {
   font-size: 1.03em;
 }
 
-.markdown-rendered mjx-container[display="true"],
-.is-live-preview .math-block mjx-container[display="true"] {
+.markdown-rendered [jax][display="true"],
+.is-live-preview .math-block [jax][display="true"] {
   margin: 1.25em 0;
   max-inline-size: 100%;
   overflow-x: auto;
@@ -567,21 +566,16 @@
   display: flow-root;
 }
 
-.callout[data-callout="proof"]:not(.is-collapsed) > .callout-content > p:last-child::after,
-.callout[data-callout="proof"]:not(.is-collapsed) > .callout-content:has(> :last-child:not(p))::after {
+.callout[data-callout="proof"]:not(.is-collapsed) > .callout-content > p:last-child {
+  display: inline;
+}
+
+.callout[data-callout="proof"]:not(.is-collapsed) > .callout-content:not(:empty)::after {
   content: "□";
   color: var(--text-muted);
   font-style: normal;
-}
-
-.callout[data-callout="proof"]:not(.is-collapsed) > .callout-content > p:last-child::after {
   float: inline-end;
   margin-inline-start: 0.75em;
-}
-
-.callout[data-callout="proof"]:not(.is-collapsed) > .callout-content:has(> :last-child:not(p))::after {
-  display: block;
-  text-align: end;
 }
 
 /* Inline Editorial Remark: warm subtle inset. */
@@ -611,8 +605,8 @@
   display: none;
 }
 
-.callout[data-callout="remark"]:not(.is-collapsed) > .callout-content:has(> p:first-child) {
-  display: contents;
+.callout[data-callout="remark"]:not(.is-collapsed) > .callout-content {
+  display: inline;
 }
 
 .callout[data-callout="remark"]:not(.is-collapsed) > .callout-content > p:first-child {
@@ -644,10 +638,10 @@
   }
 
   .callout > .callout-title {
-    break-after: avoid;
+    page-break-after: avoid;
   }
 
   .callout:is([data-callout="definition"], [data-callout="theorem"], [data-callout="remark"]) {
-    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }

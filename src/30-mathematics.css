@@ -205,21 +205,16 @@
   display: flow-root;
 }
 
-.callout[data-callout="proof"]:not(.is-collapsed) > .callout-content > p:last-child::after,
-.callout[data-callout="proof"]:not(.is-collapsed) > .callout-content:has(> :last-child:not(p))::after {
+.callout[data-callout="proof"]:not(.is-collapsed) > .callout-content > p:last-child {
+  display: inline;
+}
+
+.callout[data-callout="proof"]:not(.is-collapsed) > .callout-content:not(:empty)::after {
   content: "□";
   color: var(--text-muted);
   font-style: normal;
-}
-
-.callout[data-callout="proof"]:not(.is-collapsed) > .callout-content > p:last-child::after {
   float: inline-end;
   margin-inline-start: 0.75em;
-}
-
-.callout[data-callout="proof"]:not(.is-collapsed) > .callout-content:has(> :last-child:not(p))::after {
-  display: block;
-  text-align: end;
 }
 
 /* Inline Editorial Remark: warm subtle inset. */
@@ -249,8 +244,8 @@
   display: none;
 }
 
-.callout[data-callout="remark"]:not(.is-collapsed) > .callout-content:has(> p:first-child) {
-  display: contents;
+.callout[data-callout="remark"]:not(.is-collapsed) > .callout-content {
+  display: inline;
 }
 
 .callout[data-callout="remark"]:not(.is-collapsed) > .callout-content > p:first-child {
@@ -282,10 +277,10 @@
   }
 
   .callout > .callout-title {
-    break-after: avoid;
+    page-break-after: avoid;
   }
 
   .callout:is([data-callout="definition"], [data-callout="theorem"], [data-callout="remark"]) {
-    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
