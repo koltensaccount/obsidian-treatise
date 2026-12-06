@@ -540,6 +540,58 @@
   background: color-mix(in srgb, var(--treatise-theorem) 12%, transparent);
 }
 
+/* Avoid duplicating the kicker badge when a callout uses its default title. */
+.callout:is(
+  [data-callout="definition"],
+  [data-callout="formula"],
+  [data-callout="theorem"],
+  [data-callout="proposition"],
+  [data-callout="lemma"],
+  [data-callout="corollary"],
+  [data-callout="axiom"],
+  [data-callout="conjecture"]
+):is(.folio-default-title, .mts-default-title, .mc-default-title) > .callout-title::before {
+  content: none;
+  display: none;
+}
+
+.callout:is(
+  [data-callout="definition"],
+  [data-callout="formula"],
+  [data-callout="theorem"],
+  [data-callout="proposition"],
+  [data-callout="lemma"],
+  [data-callout="corollary"],
+  [data-callout="axiom"],
+  [data-callout="conjecture"]
+):is(.folio-default-title, .mts-default-title, .mc-default-title) > .callout-title > .callout-title-inner {
+  font-family: var(--font-interface-theme);
+  font-size: 0.68em;
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 0.14em 0.48em;
+  border-radius: 3px;
+}
+
+.callout:is([data-callout="definition"], [data-callout="formula"]):is(.folio-default-title, .mts-default-title, .mc-default-title) > .callout-title > .callout-title-inner {
+  color: var(--treatise-definition);
+  background: color-mix(in srgb, var(--treatise-definition) 12%, transparent);
+}
+
+.callout:is(
+  [data-callout="theorem"],
+  [data-callout="proposition"],
+  [data-callout="lemma"],
+  [data-callout="corollary"],
+  [data-callout="axiom"],
+  [data-callout="conjecture"]
+):is(.folio-default-title, .mts-default-title, .mc-default-title) > .callout-title > .callout-title-inner {
+  color: var(--treatise-theorem);
+  background: color-mix(in srgb, var(--treatise-theorem) 12%, transparent);
+}
+
 /* Proof, Answer, and Solution: quiet italic-serif disclosure with flush-right AMS QED. */
 .callout:is([data-callout="proof"], [data-callout="answer"], [data-callout="solution"]) {
   background: transparent;
